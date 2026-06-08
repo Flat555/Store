@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orpheus Portfolio - NFT Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 2rem;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+            padding: 1rem 1.5rem;
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.3rem;
+            border-radius: 50px;
+        }
+
+        .nav a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            transition: all 0.3s ease;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ffaa00);
+            transition: left 0.4s ease;
+            z-index: -1;
+            border-radius: 40px;
+        }
+
+        .nav a:hover::before {
+            left: 0;
+        }
+
+        .nav a:hover {
+            color: #121212;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            color: #aaa;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cart-icon::before {
+            content: '🛒';
+            font-size: 1.2rem;
+        }
+
+        .cart-icon:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #121212;
+            font-size: 0.65rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            min-width: 20px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .counter {
+            color: #888;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-family: monospace;
+            transition: all 0.3s ease;
+        }
+
+        .counter:hover {
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            transform: scale(1.02);
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            margin-bottom: 5rem;
+            border-radius: 30px;
+            overflow: hidden;
+            padding: 4rem 3rem;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('img/FULL.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.4;
+            z-index: 0;
+            transition: transform 0.5s ease, opacity 0.3s ease;
+        }
+
+        .hero:hover::before {
+            transform: scale(1.02);
+            opacity: 0.5;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 100%);
+            z-index: 0;
+        }
+
+        .hero h1, .hero p {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 500;
+            color: white;
+            margin-bottom: 1.5rem;
+            max-width: 80%;
+            text-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            max-width: 500px;
+            border-left: 2px solid rgba(255,215,0,0.6);
+            padding-left: 1.5rem;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #1a1a1a;
+            color: #ffd700;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #3a3a3a;
+        }
+
+        .tab:first-child::after {
+            content: '▼';
+            font-size: 0.6rem;
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .tab:first-child:hover::after {
+            transform: rotate(180deg);
+        }
+
+        .tab.active {
+            background: linear-gradient(90deg, #ffd700, #ffaa00);
+            color: #121212;
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .tab:hover {
+            background: linear-gradient(90deg, #ffd700, #ffaa00);
+            color: #121212;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .works-section {
+            scroll-margin-top: 80px;
+        }
+
+        /* FREE STUFF СЕКЦИЯ */
+        .free-stuff-section {
+            margin: 4rem 0;
+            scroll-margin-top: 80px;
+            padding: 3rem;
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .free-stuff-title {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #ffd700;
+            margin-bottom: 2rem;
+        }
+
+        .free-stuff-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .free-card {
+            background-color: #121212;
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid #2a2a2a;
+            text-align: left;
+        }
+
+        .free-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.1);
+        }
+
+        .free-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .free-card h3 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .free-card p {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .free-btn {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 0.5rem 1.5rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .free-btn:hover {
+            background: #ffd700;
+            color: #121212;
+            transform: translateY(-2px);
+        }
+
+        /* RECENT NFT СЕКЦИЯ */
+        .recent-nft-section {
+            margin: 4rem 0;
+            scroll-margin-top: 80px;
+            padding: 3rem;
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .recent-nft-title {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #ffd700;
+            margin-bottom: 2rem;
+        }
+
+        .recent-nft-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .recent-card {
+            background-color: #121212;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #2a2a2a;
+        }
+
+        .recent-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.1);
+        }
+
+        .recent-image {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+
+        .recent-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .recent-card:hover .recent-image img {
+            transform: scale(1.05);
+        }
+
+        .recent-info {
+            padding: 1rem;
+        }
+
+        .recent-info h3 {
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .recent-info p {
+            color: #ffd700;
+            font-size: 0.8rem;
+        }
+
+        /* CONTRIBUTION */
+        .contribution-section {
+            margin: 4rem 0;
+            scroll-margin-top: 80px;
+        }
+
+        .contribution-title {
+            font-size: 2rem;
+            font-weight: 500;
+            color: white;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .contribution-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #ffd700, #ffaa00);
+            border-radius: 3px;
+        }
+
+        .contribution-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .contribution-card {
+            background-color: #1a1a1a;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .contribution-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .contribution-image {
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+        }
+
+        .contribution-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .contribution-card:hover .contribution-image img {
+            transform: scale(1.08);
+        }
+
+        .contribution-info {
+            padding: 1.5rem;
+        }
+
+        .contribution-info h3 {
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .contribution-info p {
+            font-size: 0.9rem;
+            color: #999;
+            margin-bottom: 1rem;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 0.5rem 1.5rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background: #ffd700;
+            color: #121212;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* COMMUNITY */
+        .community-section {
+            margin: 4rem 0;
+            scroll-margin-top: 80px;
+            padding: 3rem;
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .community-title {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #ffd700;
+            margin-bottom: 2rem;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .community-card {
+            background-color: #121212;
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid #2a2a2a;
+        }
+
+        .community-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffd700;
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.15);
+        }
+
+        .community-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .community-card:hover .community-icon {
+            transform: scale(1.1);
+        }
+
+        .community-card h3 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .community-card p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .join-btn {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .join-btn:hover {
+            background: #ffd700;
+            color: #121212;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* CART MODAL */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cart-content {
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border-radius: 30px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+            border: 1px solid #ffd700;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cart-content h2 {
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-cart {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #aaa;
+            transition: all 0.3s ease;
+        }
+
+        .close-cart:hover {
+            color: #ffd700;
+            transform: rotate(90deg);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #2a2a2a;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:hover {
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 16px;
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            color: white;
+        }
+
+        .cart-item-info p {
+            color: #ffd700;
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #ff4444;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .cart-total {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid #ffd700;
+            text-align: right;
+        }
+
+        .cart-total p {
+            font-size: 1.2rem;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            background: linear-gradient(90deg, #ffd700, #ffaa00);
+            color: #121212;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255,215,0,0.4);
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #999;
+            padding: 2rem;
+        }
+
+        /* NFT GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background-color: #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 1px solid #2a2a2a;
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(255, 215, 0, 0.2);
+            border-color: #ffd700;
+        }
+
+        .card-image {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.08);
+        }
+
+        .card h3 {
+            padding: 1rem 1.2rem 0.3rem;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .badge {
+            display: inline-block;
+            margin: 0 1.2rem 0.5rem;
+            font-size: 0.7rem;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+
+        .buy-btn {
+            display: block;
+            margin: 0.5rem 1.2rem 1.2rem;
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 0.5rem 1rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(90deg, #ffd700, #ffaa00);
+            color: #121212;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-view {
+            display: block;
+            margin: 2rem auto 0;
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 0.8rem 2.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-weight: 600;
+        }
+
+        .btn-view::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ffaa00);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-view:hover::before {
+            left: 0;
+        }
+
+        .btn-view:hover {
+            color: #121212;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .connect-section {
+            margin: 5rem 0 2rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .connect-section h2 {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .connect-section p {
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-bottom: 2rem;
+        }
+
+        .connect-btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #ffd700, #ffaa00);
+            border: none;
+            color: #121212;
+            padding: 1rem 2.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .connect-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .grid, .contribution-grid, .community-grid, .free-stuff-grid, .recent-nft-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            header { flex-direction: column; border-radius: 20px; }
+            .nav { justify-content: center; }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .grid, .contribution-grid, .community-grid, .free-stuff-grid, .recent-nft-grid { 
+                grid-template-columns: 1fr; 
+            }
+            .hero { padding: 2rem 1.5rem; }
+            .hero p { border-left: none; padding-left: 0; }
+            .tabs { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">ORPHEUS</div>
+        <nav class="nav">
+            <a class="nav-home">HOME</a>
+            <a class="nav-works">WORKS</a>
+            <a class="nav-contribution">CONTRIBUTION</a>
+            <a class="nav-community">COMMUNITY</a>
+            <a class="nav-connect">GET IN TOUCH</a>
+        </nav>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="cart-icon" id="cartIcon">
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="counter">172896</div>
+        </div>
+    </header>
+
+    <!-- HERO С ID ДЛЯ HOME -->
+    <div class="hero" id="home-section">
+        <h1>YET THE STORY OF<br />ORPHEUS</h1>  
+        <p>Product & Graphic Designer, with experience in delivering end-to-end UX/UI design for software products.</p>
+    </div>
+
+    <section class="works-section" id="works-section">
+        <div class="tabs">
+            <span class="tab active" data-target="works">WORKS</span>
+            <span class="tab" data-target="free-stuff">FREE STUFF</span>
+            <span class="tab" data-target="recent-nft">RECENT NFT</span>
+        </div>
+
+        <div class="grid" id="cardsGrid">
+            <div class="card" data-id="1" data-name="Relics Of A Mortal Past 1" data-img="img/FULL.png" data-price="0.5">  
+                <div class="card-image"><img src="img/FULL.png" alt="Relics Of A Mortal Past 1"></div>
+                <h3>Relics Of A Mortal Past 1</h3>
+                <span class="badge">NFT • 0.5 ETH</span>
+                <button class="buy-btn">КУПИТЬ NFT</button>
+            </div>
+            <div class="card" data-id="2" data-name="Relics Of A Mortal Past 2" data-img="img/Frame 4.png" data-price="0.7">  
+                <div class="card-image"><img src="img/Frame 4.png" alt="Relics Of A Mortal Past 2"></div>
+                <h3>Relics Of A Mortal Past 2</h3>
+                <span class="badge">NFT • 0.7 ETH</span>
+                <button class="buy-btn">КУПИТЬ NFT</button>
+            </div>
+            <div class="card" data-id="3" data-name="Relics Of A Mortal Past 3" data-img="img/Frame 5.png" data-price="0.6">  
+                <div class="card-image"><img src="img/Frame 5.png" alt="Relics Of A Mortal Past 3"></div>
+                <h3>Relics Of A Mortal Past 3</h3>
+                <span class="badge">NFT • 0.6 ETH</span>
+                <button class="buy-btn">КУПИТЬ NFT</button>
+            </div>
+        </div>
+
+        <button class="btn-view" id="viewMoreBtn">VIEW MORE</button>
+    </section>
+
+    <!-- СЕКЦИЯ FREE STUFF -->
+    <section class="free-stuff-section" id="free-stuff-section">
+        <h2 class="free-stuff-title">🎁 FREE STUFF</h2>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto 2rem auto;">Бесплатные ресурсы для дизайнеров и разработчиков. Скачивай и пользуйся!</p>
+        <div class="free-stuff-grid">
+            <div class="free-card">
+                <div class="free-icon">🎨</div>
+                <h3>Free UI Kit</h3>
+                <p>Полный набор UI-компонентов для Figma. 100+ экранов, 500+ компонентов. Бесплатно!</p>
+                <button class="free-btn" onclick="alert('Скачивание UI Kit началось!')">СКАЧАТЬ →</button>
+            </div>
+            <div class="free-card">
+                <div class="free-icon">🖌️</div>
+                <h3>Free Icons Pack</h3>
+                <p>Набор из 500+ иконок в 5 стилях. SVG, PNG, Figma. Коммерческое использование.</p>
+                <button class="free-btn" onclick="alert('Скачивание Icons Pack началось!')">СКАЧАТЬ →</button>
+            </div>
+            <div class="free-card">
+                <div class="free-icon">🎮</div>
+                <h3>3D Models Pack</h3>
+                <p>Коллекция 3D моделей для NFT и игр. GLB/GLTF формат. 50+ моделей.</p>
+                <button class="free-btn" onclick="alert('Скачивание 3D Models началось!')">СКАЧАТЬ →</button>
+            </div>
+            <div class="free-card">
+                <div class="free-icon">📱</div>
+                <h3>Mobile UI Template</h3>
+                <p>Готовый шаблон мобильного приложения. Адаптив, тёмная тема, анимации.</p>
+                <button class="free-btn" onclick="alert('Скачивание Mobile Template началось!')">СКАЧАТЬ →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ RECENT NFT -->
+    <section class="recent-nft-section" id="recent-nft-section">
+        <h2 class="recent-nft-title">🔥 RECENT NFT</h2>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto 2rem auto;">Самые свежие NFT от наших художников. Только что добавлены!</p>
+        <div class="recent-nft-grid">
+            <div class="recent-card">
+                <div class="recent-image"><img src="img/FULL.png" alt="Recent NFT 1"></div>
+                <div class="recent-info">
+                    <h3>Cyber Punk #001</h3>
+                    <p>0.8 ETH • minted 2h ago</p>
+                </div>
+            </div>
+            <div class="recent-card">
+                <div class="recent-image"><img src="img/Frame 4.png" alt="Recent NFT 2"></div>
+                <div class="recent-info">
+                    <h3>Dreamscape #042</h3>
+                    <p>1.2 ETH • minted 5h ago</p>
+                </div>
+            </div>
+            <div class="recent-card">
+                <div class="recent-image"><img src="img/Frame 5.png" alt="Recent NFT 3"></div>
+                <div class="recent-info">
+                    <h3>Golden Age #017</h3>
+                    <p>0.6 ETH • minted 1d ago</p>
+                </div>
+            </div>
+            <div class="recent-card">
+                <div class="recent-image"><img src="img/Group 1.png" alt="Recent NFT 4"></div>
+                <div class="recent-info">
+                    <h3>Neon Dreams #089</h3>
+                    <p>1.5 ETH • minted 2d ago</p>
+                </div>
+            </div>
+            <div class="recent-card">
+                <div class="recent-image"><img src="img/FULL.png" alt="Recent NFT 5"></div>
+                <div class="recent-info">
+                    <h3>Cosmic Entity #023</h3>
+                    <p>0.9 ETH • minted 3d ago</p>
+                </div>
+            </div>
+            <div class="recent-card">
+                <div class="recent-image"><img src="img/Frame 4.png" alt="Recent NFT 6"></div>
+                <div class="recent-info">
+                    <h3>Abstract Flow #056</h3>
+                    <p>0.7 ETH • minted 4d ago</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contribution-section" id="contribution-section">
+        <h2 class="contribution-title">CONTRIBUTION</h2>
+        <div class="contribution-grid">
+            <div class="contribution-card">
+                <div class="contribution-image"><img src="img/Masgroup.png" alt="3D Greek Statue Pack"></div>
+                <div class="contribution-info">
+                    <h3>3D GREEK STATUE PACK</h3>
+                    <p>OVER 200 GREEK STYLE SCULPTURE</p>
+                    <button class="download-btn" onclick="alert('Скачивание началось!')">DOWNLOAD</button>
+                </div>
+            </div>
+            <div class="contribution-card">
+                <div class="contribution-image"><img src="img/Mask.png" alt="Greek Statue Avatars"></div>
+                <div class="contribution-info">
+                    <h3>GREEK STATUE AVATARS</h3>
+                    <p>+500 GREEK STYLE USER AVATARS</p>
+                    <button class="download-btn" onclick="alert('Скачивание началось!')">DOWNLOAD</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="community-section" id="community-section">
+        <h2 class="community-title">🌍 COMMUNITY</h2>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto 2rem auto;">Присоединяйся к нашему NFT-сообществу! Более 10 000 коллекционеров уже с нами.</p>
+        <div class="community-grid">
+            <div class="community-card"><div class="community-icon">🎨</div><h3>NFT Artists</h3><p>Сообщество талантливых художников</p></div>
+            <div class="community-card"><div class="community-icon">💰</div><h3>Collectors Club</h3><p>Эксклюзивный клуб коллекционеров</p></div>
+            <div class="community-card"><div class="community-icon">🚀</div><h3>Web3 Builders</h3><p>Разработчики и энтузиасты Web3</p></div>
+            <div class="community-card"><div class="community-icon">💎</div><h3>Holders Perks</h3><p>Эксклюзивные привилегии</p></div>
+            <div class="community-card"><div class="community-icon">🗣️</div><h3>Discord DAO</h3><p>Активное DAO-сообщество</p></div>
+            <div class="community-card"><div class="community-icon">📈</div><h3>Trading Floor</h3><p>Площадка для торговли NFT</p></div>
+        </div>
+        <button class="join-btn" onclick="alert('Добро пожаловать!')">ВСТУПИТЬ</button>
+    </section>
+
+    <section class="connect-section" id="connect-section">
+        <h2>LET'S CONNECT</h2>
+        <p>Get in touch for opportunities or just to say hi!</p>
+        <button class="connect-btn" onclick="alert('Hello!')">GET IN TOUCH</button>
+    </section>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-cart" id="closeCart">&times;</span>
+            <h2>🛒 Моя корзина</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <p>Итого: <span id="cartTotal">0</span> ETH</p>
+                <button class="checkout-btn" id="checkoutBtn">Оформить покупку</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // НАВИГАЦИЯ ПО КЛИКУ
+        document.querySelector('.nav-home').addEventListener('click', () => {
+            document.getElementById('home-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.querySelector('.nav-works').addEventListener('click', () => {
+            document.getElementById('works-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.querySelector('.nav-contribution').addEventListener('click', () => {
+            document.getElementById('contribution-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.querySelector('.nav-community').addEventListener('click', () => {
+            document.getElementById('community-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.querySelector('.nav-connect').addEventListener('click', () => {
+            document.getElementById('connect-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ТАБЫ ДЛЯ WORKS / FREE STUFF / RECENT NFT
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const target = this.dataset.target;
+                
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                if (target === 'works') {
+                    document.getElementById('works-section').scrollIntoView({ behavior: 'smooth' });
+                } else if (target === 'free-stuff') {
+                    document.getElementById('free-stuff-section').scrollIntoView({ behavior: 'smooth' });
+                } else if (target === 'recent-nft') {
+                    document.getElementById('recent-nft-section').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // КОРЗИНА
+        let cart = [];
+
+        function loadCart() {
+            const saved = localStorage.getItem('nftCart');
+            if (saved) cart = JSON.parse(saved);
+            updateCartUI();
+        }
+
+        function saveCart() {
+            localStorage.setItem('nftCart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(item) {
+            const existing = cart.find(i => i.id === item.id);
+            if (existing) existing.quantity++;
+            else cart.push({ ...item, quantity: 1 });
+            saveCart();
+            showNotification(`${item.name} добавлен в корзину!`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartCountSpan = document.getElementById('cartCount');
+            const cartTotalSpan = document.getElementById('cartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (parseFloat(item.price) * item.quantity), 0);
+            
+            cartCountSpan.textContent = totalItems;
+            cartTotalSpan.textContent = totalPrice.toFixed(2);
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="empty-cart">🛒 Корзина пуста</div>';
+                return;
+            }
+            
+            cartItemsDiv.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>${item.price} ETH</p>
+                        <small>Кол-во: ${item.quantity}</small>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart(${item.id})">Удалить</button>
+                </div>
+            `).join('');
+        }
+
+        function showNotification(msg) {
+            const n = document.createElement('div');
+            n.textContent = msg;
+            n.style.cssText = `position:fixed;bottom:20px;right:20px;background:#ffd700;color:#121212;padding:12px 24px;border-radius:40px;font-weight:bold;z-index:1001;animation:fadeInUp 0.3s ease`;
+            document.body.appendChild(n);
+            setTimeout(() => n.remove(), 2000);
+        }
+
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = btn.closest('.card');
+                const id = parseInt(card.dataset.id);
+                const name = card.dataset.name;
+                const img = card.dataset.img;
+                const price = card.dataset.price;
+                addToCart({ id, name, img, price });
+            });
+        });
+
+        const cartModal = document.getElementById('cartModal');
+        const cartIcon = document.getElementById('cartIcon');
+        const closeCart = document.getElementById('closeCart');
+
+        cartIcon.addEventListener('click', () => { updateCartUI(); cartModal.classList.add('active'); });
+        closeCart.addEventListener('click', () => cartModal.classList.remove('active'));
+        cartModal.addEventListener('click', (e) => { if (e.target === cartModal) cartModal.classList.remove('active'); });
+
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) { alert('Корзина пуста!'); return; }
+            alert(`Спасибо! Сумма: ${cart.reduce((s,i)=>s+(parseFloat(i.price)*i.quantity),0).toFixed(2)} ETH`);
+            cart = [];
+            saveCart();
+            cartModal.classList.remove('active');
+        });
+
+        const additionalCards = [
+            { id: 4, img: "img/Group 1.png", name: "Relics Of A Mortal Past 4", price: "0.8" },
+            { id: 5, img: "img/Group 1.png", name: "Relics Of A Mortal Past 5", price: "0.9" },
+            { id: 6, img: "img/Group 1.png", name: "Relics Of A Mortal Past 6", price: "0.4" }
+        ];
+
+        let cardsLoaded = false;
+        const viewMoreBtn = document.getElementById('viewMoreBtn');
+        const cardsGrid = document.getElementById('cardsGrid');
+
+        function createCard(cardData) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.setAttribute('data-id', cardData.id);
+            card.setAttribute('data-name', cardData.name);
+            card.setAttribute('data-img', cardData.img);
+            card.setAttribute('data-price', cardData.price);
+            card.innerHTML = `
+                <div class="card-image"><img src="${cardData.img}" alt="${cardData.name}"></div>
+                <h3>${cardData.name}</h3>
+                <span class="badge">NFT • ${cardData.price} ETH</span>
+                <button class="buy-btn">КУПИТЬ NFT</button>
+            `;
+            const buyBtn = card.querySelector('.buy-btn');
+            buyBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                addToCart({ id: cardData.id, name: cardData.name, img: cardData.img, price: cardData.price });
+            });
+            return card;
+        }
+
+        function addCardsWithAnimation() {
+            if (cardsLoaded) return;
+            additionalCards.forEach((cardData, index) => {
+                const newCard = createCard(cardData);
+                cardsGrid.appendChild(newCard);
+                setTimeout(() => { newCard.style.animation = 'fadeInUp 0.5s ease forwards'; }, index * 100);
+            });
+            cardsLoaded = true;
+            viewMoreBtn.textContent = '✓ LOADED';
+            viewMoreBtn.style.opacity = '0.7';
+            setTimeout(() => {
+                viewMoreBtn.textContent = 'VIEW MORE';
+                viewMoreBtn.style.opacity = '1';
+            }, 2000);
+        }
+
+        viewMoreBtn.addEventListener('click', addCardsWithAnimation);
+        loadCart();
+    </script>
+</body>
+</html>
